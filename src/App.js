@@ -4,35 +4,36 @@ import Form from './Form';
 
 class App extends Component {
     state = {
-        characters: []
+        users: [
+            {firstName: 'John', lastName: 'Doe', email: 'john@gmail.com' },
+            { firstName: 'Dhiraj', lastName: 'Ray', email: 'only2dhir@gamil.com'},
+        ],
     };
 
-    removeCharacter = index => {
-        const { characters } = this.state;
+    removeUser = index => {
+        const { Users } = this.state;
     
         this.setState({
-            characters: characters.filter((character, i) => { 
+            users: users.filter((users, i) => { 
                 return i !== index;
             })
         });
     }
 
-    handleSubmit = character => {
-        this.setState({characters: [...this.state.characters, character]});
+    handleSubmit = (user) => {
+        this.setState({users: [...this.state.users, user]});
     }
 
     render() {
-        const { characters } = this.state;
+        const { users } = this.state;
         
         return (
             <div className="container">
-                <h3>Add New</h3>
+                <h1>Users</h1>
                 <Form handleSubmit={this.handleSubmit} />
-                <h1>React Tutorial</h1>
-                <p>Add a character with a name and a job to the table.</p>
-                <Table
-                    characterData={characters}
-                    removeCharacter={this.removeCharacter}
+                <Table 
+                    userData={users}
+                    removeUser={this.removeUser}
                 />
                 
             </div>

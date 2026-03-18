@@ -1,57 +1,58 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react'
 
 class Form extends Component {
-    constructor(props) {
-        super(props);
-        
-        this.initialState = {
-            name: '',
-            job: ''
-        };
+  initialState = {
+    firstName: '',
+    lastName: '',
+    email: '',
+  }
 
-        this.state = this.initialState;
-    }
+  state = this.initialState
 
-    handleChange = event => {
-        const { name, value } = event.target;
+  handleChange = (event) => {
+    const { name, value } = event.target
+    this.setState({
+      [name]: value,
+    })
+  }
 
-        this.setState({
-            [name] : value
-        });
-    }
+  submitForm = () => {
+    this.props.handleSubmit(this.state)
+    this.setState(this.initialState)
+  }
 
-    onFormSubmit = (event) => {
-        event.preventDefault();
-        
-        this.props.handleSubmit(this.state);
-        this.setState(this.initialState);
-    }
+  render() {
+    const { firstName, lastName, email } = this.state
 
-    render() {
-        const { name, job } = this.state; 
-
-        return (
-            <form onSubmit={this.onFormSubmit}>
-                <label for="name">Name</label>
-                <input 
-                    type="text" 
-                    name="name" 
-                    id="name"
-                    value={name} 
-                    onChange={this.handleChange} />
-                <label for="job">Job</label>
-                <input 
-                    type="text" 
-                    name="job" 
-                    id="job"
-                    value={job} 
-                    onChange={this.handleChange} />
-                <button type="submit">
-                    Submit
-                </button>
-            </form>
-        );
-    }
+    return (
+      <form>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', marginBottom: '20px' }}>
+          <button 
+            type="button" 
+            style={{ backgroundColor: '#a52a2a', color: 'white', padding: '10px 15px', border: 'none', borderRadius: '4px' }}
+            onClick={this.submitForm}
+          >
+            Add User
+          </button>
+          
+          <div>
+            <label>FirstName</label><br/>
+            <input type="text" name="firstName" value={firstName} onChange={this.handleChange} />
+          </div>
+          
+          <div>
+            <label>LastName</label><br/>
+            <input type="text" name="lastName" value={lastName} onChange={this.handleChange} />
+          </div>
+          
+          <div>
+            <label>Email</label><br/>
+            <input type="text" name="email" value={email} onChange={this.handleChange} />
+          </div>
+        </div>
+      </form>
+    )
+  }
 }
 
-export default Form;
+export default Form
