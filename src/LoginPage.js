@@ -1,31 +1,50 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { login } from './actions/userActions';
 
-const LoginPage = ({ setUser }) => {
+const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  // Mock database
-  const VALID_USER = { email: "admin@test.com", password: "123" };
+  const accounts = useSelector(state => {
+    return (state.users && state.users.accounts) ? state.users.accounts : [];
+  });
 
   const handleLogin = (e) => {
-    e.preventDefault();
-    if (email === VALID_USER.email && password === VALID_USER.password) {
-      setUser({ email }); 
-      navigate('/view');  
+    e.preventDefault(); // Prevent page reload
+    
+    // --- DEBUG LOGS (监控探头) ---
+    console.log("1. Login button clicked!");
+    console.log("2. Input - Email:", email, "Password:", password);
+    console.log("3. Data from Redux:", accounts);
+    
+    const userFound = accounts.find(a => a.email === email && a.password === password);
+    
+    console.log("4. Match result:", userFound);
+    // ----------------------------
+
+    if (userFound) {
+      try {
+        console.log("5. Success! Dispatching to Redux...");
+        dispatch(login(userFound));
+        console.log("6. Jumping to /view...");
+        navigate('/view');
+      } catch (error) {
+        console.error("ERROR during dispatch or navigate:", error);
+      }
     } else {
-      alert("Access Denied");
+      console.log("5. Failed! Showing alert...");
+      alert("Error: Incorrect Email or Password");
     }
   };
 
   return (
     <div className="login-card">
-      <h1>Welcome</h1>
-      <p>Login to get started!</p>
-      
+      <h1>Login</h1>
       <form onSubmit={handleLogin}>
-        {/* Key Fix: Controlled inputs with 'value' to allow typing */}
         <input 
           type="email" 
           placeholder="Email" 
@@ -40,19 +59,11 @@ const LoginPage = ({ setUser }) => {
           onChange={(e) => setPassword(e.target.value)} 
           required 
         />
-        <button type="submit" className="login-btn">Login</button>
+        <button type="submit" className="red-btn">Login</button>
       </form>
-
-      {/* Navigation to RegisterPage */}
-      <div style={{ marginTop: '20px' }}>
-        <button 
-          type="button"
-          onClick={() => navigate('/register')} 
-          style={{ background: 'none', border: 'none', color: '#8a2be2', cursor: 'pointer', textDecoration: 'underline' }}
-        >
-          New user? Register here
-        </button>
-      </div>
+      <button type="button" className="nav-btn" onClick={() => navigate('/register')}>
+        Create Account
+      </button>
     </div>
   );
 };

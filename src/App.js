@@ -1,27 +1,35 @@
-import React, { useState } from 'react';
+// src/App.js
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import LoginPage from './LoginPage';
 import RegisterPage from './RegisterPage';
 import DataDisplay from './DataDisplay';
 import './App.css';
 
 function App() {
-  const [authorizedUser, setAuthorizedUser] = useState(null);
-  
-  // Initial accounts data
-  const [accounts, setAccounts] = useState([
-    { firstName: "Admin", email: "admin@test.com", password: "123" }
-  ]);
+  // Safely read the login status from Redux store
+  const authorizedUser = useSelector(state => {
+    return state.auth ? state.auth.authorizedUser : null;
+  });
+
+  // DEBUG LOG: Check who is currently logged in according to App.js
+  console.log("App.js Security Guard - Current User:", authorizedUser);
 
   return (
     <Router>
       <div className="app-wrapper">
         <Routes>
-          <Route path="/" element={<LoginPage setUser={setAuthorizedUser} accounts={accounts} />} />
-          <Route path="/register" element={<RegisterPage setAccounts={setAccounts} accounts={accounts} />} />
+          {/* Default Route: Login */}
+          <Route path="/" element={<LoginPage />} />
+          
+          {/* Register Route */}
+          <Route path="/register" element={<RegisterPage />} />
+          
+          {/* Protected Route: Only allows access if authorizedUser exists */}
           <Route 
             path="/view" 
-            element={authorizedUser ? <DataDisplay user={authorizedUser} /> : <Navigate to="/" />} 
+            element={authorizedUser ? <DataDisplay /> : <Navigate to="/" />} 
           />
         </Routes>
       </div>

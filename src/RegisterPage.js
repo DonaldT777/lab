@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { addUser } from './actions/userActions';
 
-const RegisterPage = ({ accounts, setAccounts }) => {
+const RegisterPage = () => {
   const [formData, setFormData] = useState({ firstName: '', lastName: '', email: '', password: '' });
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleRegister = (e) => {
     e.preventDefault();
-    const newUser = { ...formData, id: accounts.length + 1 };
-    setAccounts([...accounts, newUser]); // Add to root state
-    alert("Registration Successful!");
+    // Dispatch new user to Redux store
+    dispatch(addUser({ ...formData, id: Date.now() }));
+    alert("Registration Complete");
     navigate('/'); 
   };
 
@@ -21,8 +24,9 @@ const RegisterPage = ({ accounts, setAccounts }) => {
         <input placeholder="Last Name" onChange={e => setFormData({...formData, lastName: e.target.value})} required />
         <input type="email" placeholder="Email" onChange={e => setFormData({...formData, email: e.target.value})} required />
         <input type="password" placeholder="Password" onChange={e => setFormData({...formData, password: e.target.value})} required />
-        <button type="submit" className="red-btn">Create Account</button>
+        <button type="submit" className="red-btn">Sign Up</button>
       </form>
+      <button className="nav-btn" onClick={() => navigate('/')}>Back to Login</button>
     </div>
   );
 };

@@ -1,0 +1,7 @@
+// src/constants/actionTypes.js
+
+// Define all action types as constants to prevent typo errors across files
+export const LOGIN_USER = 'LOGIN_USER';
+export const LOGOUT_USER = 'LOGOUT_USER';
+export const ADD_USER = 'ADD_USER';
+export const DELETE_USER = 'DELETE_USER';
