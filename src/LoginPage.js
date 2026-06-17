@@ -16,7 +16,7 @@ const LoginPage = () => {
   const handleLogin = (e) => {
     e.preventDefault(); // Prevent page reload
     
-    // --- DEBUG LOGS (监控探头) ---
+    
     console.log("1. Login button clicked!");
     console.log("2. Input - Email:", email, "Password:", password);
     console.log("3. Data from Redux:", accounts);

@@ -1,11 +1,8 @@
-/* src/App.css */
-
-/* Global Styles */
 body {
-  background-color: #1a1a2e; /* Deep Blue Background */
-  color: white;
+  background-color: #1a1a2e;
+  color: #ffffff;
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 .app-wrapper {
@@ -17,28 +14,24 @@ body {
 
 .login-card { 
   text-align: center; 
-  width: 350px; 
+  width: 380px; 
   padding: 40px;
-  background: #6a9fd4; /* Slightly lighter blue for the card */
+  background: #16213e;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* INPUT FIELD FIXES */
+/* FIX: Ensure text is always white and visible */
 input {
   display: block; 
   width: 100%; 
-  margin: 20px 0; 
+  margin: 15px 0; 
   padding: 12px;
-  background: #5c5c9c !important; /* Visible background for the input */
+  background: #252545 !important;
   border: 1px solid #444; 
   border-radius: 4px;
-  
-  /* CRITICAL: Force text visibility */
   color: #ffffff !important; 
   -webkit-text-fill-color: #ffffff !important; 
-  caret-color: #ffffff; /* Blinking cursor color */
-  
   font-size: 16px;
   outline: none;
   box-sizing: border-box;
@@ -46,43 +39,25 @@ input {
 
 input:focus {
   border: 1px solid #b01a33;
-  background: #2d2d5a !important;
 }
 
-/* Force placeholder color to be visible but faded */
-input::placeholder {
-  color: #888 !important;
-  opacity: 1;
-}
-
-/* FIX: Stop Chrome/Edge from turning inputs yellow/white during autofill */
-input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
-input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0px 1000px #252545 inset !important;
-  -webkit-text-fill-color: white !important;
-  transition: background-color 5000s ease-in-out 0s;
-}
-
-/* Button Styles */
+/* Dark Red button style */
 .red-btn {
   background-color: #b01a33;
   color: white;
   border: none;
-  padding: 14px;
+  padding: 12px;
   width: 100%;
   cursor: pointer;
   font-weight: bold;
   border-radius: 4px;
-  transition: 0.2s;
+  margin-top: 10px;
 }
 
-.red-btn:hover {
-  background-color: #cf1f3d;
-}
+.red-btn:hover { background-color: #cf1f3d; }
 
-.secondary-btn {
+/* Navigation link button style */
+.nav-btn {
   background: none;
   border: none;
   color: #8a2be2;
@@ -90,4 +65,6 @@ input:-webkit-autofill:active {
   text-decoration: underline;
   margin-top: 20px;
   font-size: 14px;
+  display: block;
+  width: 100%;
 }

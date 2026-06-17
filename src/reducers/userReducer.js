@@ -3,8 +3,8 @@ import * as types from '../constants/actionTypes';
 // FIX: Ensure initialState is an object with an 'accounts' array
 const initialState = {
   accounts: [
-    { id: 1, firstName: 'John', lastName: 'Doe', email: 'john@gmail.com', password: '123' },
-    { id: 2, firstName: 'Dhiraj', lastName: 'Ray', email: 'only2dhir@gmail.com', password: '123' }
+    { id: 1, firstName: 'admin', lastName: 'admin', email: 'admin@gmail.com', password: 'admin' },
+ 
   ]
 };
 
