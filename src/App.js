@@ -1,42 +1,32 @@
-import React, { Component } from 'react'
-import Table from './Table'
-import Form from './Form'
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import LoginPage from './LoginPage';
+import RegisterPage from './RegisterPage';
+import DataDisplay from './DataDisplay';
+import './App.css';
 
-class App extends Component {
-  state = {
-    users: [
-      { firstName: 'John', lastName: 'Doe', email: 'john@gmail.com' },
-      { firstName: 'Dhiraj', lastName: 'Ray', email: 'only2dhir@gmail.com' },
-    ],
-  }
+function App() {
+  const [authorizedUser, setAuthorizedUser] = useState(null);
+  
+  // Initial accounts data
+  const [accounts, setAccounts] = useState([
+    { firstName: "Admin", email: "admin@test.com", password: "123" }
+  ]);
 
-
-  removeUser = (index) => {
-    const { users } = this.state
-    this.setState({
-      users: users.filter((_, i) => {
-        return i !== index
-      }),
-    })
-  }
-
-
-  handleSubmit = (user) => {
-    this.setState({ users: [...this.state.users, user] })
-  }
-
-  render() {
-    const { users } = this.state
-
-    return (
-      <div className="container">
-        <h1>Users</h1>
-
-        <Form handleSubmit={this.handleSubmit} />
-        <Table userData={users} removeUser={this.removeUser} />
+  return (
+    <Router>
+      <div className="app-wrapper">
+        <Routes>
+          <Route path="/" element={<LoginPage setUser={setAuthorizedUser} accounts={accounts} />} />
+          <Route path="/register" element={<RegisterPage setAccounts={setAccounts} accounts={accounts} />} />
+          <Route 
+            path="/view" 
+            element={authorizedUser ? <DataDisplay user={authorizedUser} /> : <Navigate to="/" />} 
+          />
+        </Routes>
       </div>
-    )
-  }
+    </Router>
+  );
 }
 
-export default App
+export default App;
